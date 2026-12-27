@@ -4,3 +4,12 @@ Juego de palabra secreta para 3 a 20 personas con un solo celular. Funciona sin 
 
 - Las palabras están en `words.js`.
 - Después de cambiar cualquier archivo, subí el número de versión en `sw.js` (`impostor-v1` → `impostor-v2`).
+
+---
+
+# Oído de Oro
+
+Juego musical por equipos (trivia, cantar, tararear y pistas) con un solo celular. Está en `oido-de-oro/` y funciona sin internet una vez instalado.
+
+- El contenido está en `oido-de-oro/data.js`.
+- Después de cambiar cualquier archivo, subí el número de versión en `oido-de-oro/sw.js` (`oro-v1` → `oro-v2`).
