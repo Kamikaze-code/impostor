@@ -189,6 +189,84 @@ Uptown Funk|Mark Ronson y Bruno Mars
 Viva la Vida|Coldplay
 Seven Nation Army|The White Stripes
 Happy|Pharrell Williams
+En la ciudad de la furia|Soda Stereo
+Trátame suavemente|Soda Stereo
+Nada personal|Soda Stereo
+Puente|Gustavo Cerati
+Adiós|Gustavo Cerati
+Nos siguen pegando abajo|Charly García
+No voy en tren|Charly García
+Cerca de la revolución|Charly García
+Al lado del camino|Fito Páez
+A rodar mi vida|Fito Páez
+Dar es dar|Fito Páez
+Seguir viviendo sin tu amor|Luis Alberto Spinetta
+Loco (tu forma de ser)|Los Auténticos Decadentes
+La guitarra|Los Auténticos Decadentes
+Corazón delator|Soda Stereo
+Paloma|Andrés Calamaro
+Te quiero igual|Andrés Calamaro
+Crímenes perfectos|Andrés Calamaro
+Spaghetti del rock|Divididos
+El 38|Divididos
+Como Alí|Los Piojos
+Ruleta|Los Piojos
+La bestia pop|Los Redondos
+Un poco de amor francés|Los Redondos
+Rock del gato|Ratones Paranoicos
+Para siempre|Ratones Paranoicos
+Lanzallamas|La Renga
+El final es en donde partí|La Renga
+Carnaval carioca|Los Pericos
+Mal bicho|Los Fabulosos Cadillacs
+Irresponsables|Babasónicos
+Don|Miranda!
+Yo te diré|Miranda!
+El amor después del amor|Fito Páez
+Fuiste|Gilda
+Corazón valiente|Gilda
+La cerveza|Los Palmeras
+El bombón asesino|Los Palmeras
+Cómo olvidarla|Rodrigo
+Beso a beso|La Mona Jiménez
+Amor salvaje|Chaqueño Palavecino
+Penumbras|Sandro
+Rosa, Rosa|Sandro
+Yo tengo fe|Palito Ortega
+La felicidad|Palito Ortega
+Sólo le pido a Dios|León Gieco
+La memoria|León Gieco
+Como la cigarra|María Elena Walsh
+Alfonsina y el mar|Mercedes Sosa
+A mi manera|Frank Sinatra
+La flaca|Jarabe de Palo
+Rayando el sol|Maná
+La chica de humo|Emmanuel
+Suavemente|Elvis Crespo
+La bilirrubina|Juan Luis Guerra
+Carito|Carlos Vives
+Ojalá que llueva café|Juan Luis Guerra
+Bésame mucho|bolero
+Don't Stop Believin'|Journey
+Livin' on a Prayer|Bon Jovi
+It's My Life|Bon Jovi
+Twist and Shout|The Beatles
+Here Comes the Sun|The Beatles
+Start Me Up|The Rolling Stones
+I Want to Break Free|Queen
+Beat It|Michael Jackson
+Like a Prayer|Madonna
+Africa|Toto
+Sweet Dreams|Eurythmics
+Wake Me Up Before You Go-Go|Wham!
+Zombie|The Cranberries
+Creep|Radiohead
+Mr. Brightside|The Killers
+Someone Like You|Adele
+Toxic|Britney Spears
+Crazy in Love|Beyoncé
+Blinding Lights|The Weeknd
+Flowers|Miley Cyrus
 `.trim().split("\n").map(l => l.split("|"));
 
 // PISTAS: "respuesta|tipo|pista difícil|pista media|pista fácil"
@@ -303,6 +381,46 @@ La cucaracha|infantil
 Jingle Bells|Navidad
 Noche de paz|Navidad
 La marcha de San Lorenzo|fiesta patria
+Por el día de hoy|Frozen 2
+Mucho más allá|Frozen 2
+Yo voy a ser el rey león|El Rey León
+Cuán lejos voy|Moana
+De nada|Moana
+La familia Madrigal|Encanto
+Un poco loco|Coco
+Parte de él|La Sirenita
+No hay un genio tan genial|Aladdín
+Hombres de acción|Mulán
+Bella y Bestia son|La Bella y la Bestia
+Supercalifragilisticoespialidoso|Mary Poppins
+Todo es fabuloso|La gran aventura Lego
+I Like to Move It|Madagascar
+Soy un Gummy Bear|El osito Gominola
+Sunflower|Spider-Man: Un nuevo universo
+Peaches|Super Mario Bros.
+How It's Done|Las guerreras K-pop
+Your Idol|Las guerreras K-pop
+Butter|BTS
+Roar|Katy Perry
+Firework|Katy Perry
+Love Story|Taylor Swift
+Dance Monkey|Tones and I
+Thunder|Imagine Dragons
+Count on Me|Bruno Mars
+Shakira: Bzrp Music Sessions #53|Bizarrap y Shakira
+Quevedo: Bzrp Music Sessions #52|Bizarrap y Quevedo
+La Morocha|Luck Ra y BM
+Miénteme|Tini y María Becerra
+Provenza|Karol G
+Danza Kuduro|Don Omar
+Vivir mi vida|Marc Anthony
+El auto nuevo|infantil
+La vaca lechera|infantil
+El twist del Mono Liso|María Elena Walsh
+La vaca estudiosa|María Elena Walsh
+Sal de ahí, chivita|infantil
+Aurora|fiesta patria
+Campana sobre campana|Navidad
 `.trim().split("\n").map(l => l.split("|"));
 
 // PISTAS: "respuesta|tipo|pista 1|pista 2|pista 3"
