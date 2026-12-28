@@ -225,3 +225,104 @@ Despacito|canción|Salió en 2017|Tuvo un remix con Justin Bieber|Es de Luis Fon
 La guitarra|instrumento|Desciende de instrumentos antiguos de cuerda pulsada|Se puede tocar con púa|La criolla tiene seis cuerdas
 El bandoneón|instrumento|Nació en Alemania|Tiene un fuelle|Es el alma del tango
 `.trim().split("\n").map(l => l.split("|"));
+
+// ---- Nivel "Con chicos" (9 a 12 años) ----
+// TRIVIA: "pregunta|respuesta correcta|otra opción|otra opción"
+const TRIVIA_CHICOS = `
+¿En qué película se canta "Libre soy"?|Frozen|Moana|Encanto
+¿Cómo se llama el muñeco de nieve de Frozen?|Olaf|Sven|Kristoff
+¿En qué película se canta "Hakuna Matata"?|El Rey León|Madagascar|Tarzán
+¿En qué película se canta "No se habla de Bruno"?|Encanto|Coco|Luca
+¿En qué película un nene toca la guitarra y viaja al mundo de los muertos?|Coco|Soul|Río
+¿En qué película se canta "Bajo del mar"?|La Sirenita|Buscando a Nemo|Moana
+¿En qué película se canta "Un mundo ideal"?|Aladdín|Enredados|Mulán
+¿En qué película se canta "Yo soy tu amigo fiel"?|Toy Story|Cars|Shrek
+¿Qué grupo de chicas protagoniza "Las guerreras K-pop"?|Huntrix|Blackpink|Twice
+¿De qué país es el K-pop?|Corea del Sur|Japón|China
+¿De qué país es la banda BTS?|Corea del Sur|Estados Unidos|China
+¿Qué cantante tiene fans llamadas "Swifties"?|Taylor Swift|Shakira|Billie Eilish
+¿De qué país es Shakira?|Colombia|México|España
+¿Qué artista argentina protagonizó la serie "Violetta"?|Tini|Lali|María Becerra
+¿Cómo se llama el productor argentino de las "Sessions"?|Bizarrap|Duki|Trueno
+¿Quién canta "Muchachos, ahora nos volvimos a ilusionar"?|La Mosca|Los Palmeras|Miranda!
+¿A quién le dicen el "Rey del Pop"?|Michael Jackson|Elvis Presley|Bruno Mars
+¿Cuántos eran los Beatles?|Cuatro|Tres|Cinco
+¿De qué país eran los Beatles?|Inglaterra|Estados Unidos|Francia
+¿Cuántas cuerdas tiene una guitarra criolla?|Seis|Cuatro|Ocho
+¿Cuántas cuerdas tiene un violín?|Cuatro|Seis|Dos
+¿Qué instrumento tiene teclas blancas y negras?|Piano|Arpa|Trompeta
+¿Qué instrumento se toca soplando?|Flauta|Violín|Tambor
+¿Qué instrumento se toca con palillos?|Batería|Guitarra|Saxofón
+¿Qué instrumento tiene un fuelle y suena en el tango?|Bandoneón|Charango|Clarinete
+¿Cuántas son las notas musicales sin contar sostenidos?|Siete|Cinco|Diez
+¿Qué nota viene después de "do"?|Re|Mi|Si
+¿Cómo se llama la persona que dirige una orquesta?|Director|Solista|Productor
+¿Qué baile es típico de la Argentina?|Tango|Flamenco|Samba
+¿En qué provincia nació el cuarteto?|Córdoba|Salta|Santa Fe
+`.trim().split("\n").map(l => l.split("|"));
+
+const PALABRAS_CHICOS = `amor corazón sol luna mar cielo fiesta bailar cantar noche día feliz amigo sueño mamá casa fuego agua
+estrella beso ojos calle verano lluvia flor vida mundo libre loco quiero siempre nunca hoy mañana mano pelo boca
+reina rey perro gato pájaro azul rojo color magia camino juego niño canción música campeón Argentina ilusión`.split(/\s+/);
+
+// TARAREAR: "canción|de dónde es"
+const TARAREO_CHICOS = `
+Libre soy|Frozen
+¿Y si hacemos un muñeco?|Frozen
+Hakuna Matata|El Rey León
+Ciclo sin fin|El Rey León
+No se habla de Bruno|Encanto
+Recuérdame|Coco
+Bajo del mar|La Sirenita
+Un mundo ideal|Aladdín
+Yo soy tu amigo fiel|Toy Story
+Busca lo más vital|El libro de la selva
+Golden|Las guerreras K-pop
+Soda Pop|Las guerreras K-pop
+Muchachos, ahora nos volvimos a ilusionar|La Mosca
+Color esperanza|Diego Torres
+Waka Waka|Shakira
+Despacito|Luis Fonsi
+La Bamba|Ritchie Valens
+APT.|Rosé y Bruno Mars
+Uptown Funk|Mark Ronson y Bruno Mars
+Shake It Off|Taylor Swift
+Happy|Pharrell Williams
+Can't Stop the Feeling!|Trolls
+Dynamite|BTS
+Gangnam Style|PSY
+Believer|Imagine Dragons
+Baby Shark|infantil
+We Will Rock You|Queen
+La Macarena|Los del Río
+Manuelita|María Elena Walsh
+El reino del revés|María Elena Walsh
+Arroz con leche|infantil
+Que los cumplas feliz|cumpleaños
+La cucaracha|infantil
+Jingle Bells|Navidad
+Noche de paz|Navidad
+La marcha de San Lorenzo|fiesta patria
+`.trim().split("\n").map(l => l.split("|"));
+
+// PISTAS: "respuesta|tipo|pista 1|pista 2|pista 3"
+const PISTAS_CHICOS = `
+Frozen|película|Hay dos hermanas|Aparece un muñeco de nieve|Ahí se canta "Libre soy"
+El Rey León|película|Pasa en África|El malo se llama Scar|El protagonista es Simba
+Encanto|película|Pasa en Colombia|La casa es mágica|De Bruno no se habla
+Coco|película|Pasa en México|El protagonista es Miguel|Viaja al mundo de los muertos
+Toy Story|película|Hay un nene llamado Andy|Los juguetes cobran vida|Están Woody y Buzz
+Moana|película|La protagonista vive en una isla|Navega por el océano|Aparece Maui
+Aladdín|película|Hay una princesa llamada Jazmín|Se vuela en alfombra|Tiene una lámpara con un genio
+Shakira|artista|Es de Colombia|Cantó en mundiales de fútbol|Canta "Waka Waka"
+Taylor Swift|artista|Es de Estados Unidos|Sus fans son las "Swifties"|Canta "Shake It Off"
+Tini|artista|Es argentina|Su apellido es Stoessel|Fue Violetta
+Michael Jackson|artista|Cantaba con sus hermanos|Caminaba para atrás como flotando|Le decían el Rey del Pop
+Bizarrap|artista|Es argentino|Usa gorra y anteojos|Hace las "Music Sessions"
+La guitarra|instrumento|Es de madera|Tiene cuerdas|La criolla tiene seis
+El piano|instrumento|Es grande|Tiene pedales|Tiene teclas blancas y negras
+La batería|instrumento|Hace mucho ruido|Tiene platillos|Se toca con palillos
+La flauta|instrumento|Es alargada|Tiene agujeritos|Se toca soplando
+El violín|instrumento|Es de cuerdas|Se toca con un arco|Se apoya bajo el mentón
+El tambor|instrumento|Es de percusión|Es redondo y tiene un parche|Suena en las murgas y los desfiles
+`.trim().split("\n").map(l => l.split("|"));

@@ -4,12 +4,13 @@ const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 
 const NOTES_PER_DISC = 3;
 const TYPES = {
-  trivia: { emoji: "🎓", name: "Trivia", list: TRIVIA },
-  cantar: { emoji: "🎤", name: "Cantar", list: PALABRAS },
-  tarareo: { emoji: "🎵", name: "Tararear", list: TARAREO },
-  pistas: { emoji: "🔍", name: "Pistas", list: PISTAS }
+  trivia: { emoji: "🎓", name: "Trivia", list: TRIVIA, kids: TRIVIA_CHICOS },
+  cantar: { emoji: "🎤", name: "Cantar", list: PALABRAS, kids: PALABRAS_CHICOS },
+  tarareo: { emoji: "🎵", name: "Tararear", list: TARAREO, kids: TARAREO_CHICOS },
+  pistas: { emoji: "🔍", name: "Pistas", list: PISTAS, kids: PISTAS_CHICOS }
 };
-const cfg = Object.assign({ teams: ["Equipo 1", "Equipo 2"], goal: 3, types: Object.keys(TYPES) }, load("oro.cfg", {}));
+const MAX_CHANGES = { adults: 1, kids: 3 };
+const cfg = Object.assign({ teams: ["Equipo 1", "Equipo 2"], goal: 3, types: Object.keys(TYPES), kids: [] }, load("oro.cfg", {}));
 const used = load("oro.used", {});
 let game = load("oro.game", null);
 let timerId = null, installEvent = null, wakeLock = null, audio = null;
@@ -35,13 +36,14 @@ function guard(b) { b.disabled = true; setTimeout(() => b.disabled = false, 500)
 function random(n) { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; }
 const persist = () => { save("oro.cfg", cfg); save("oro.game", game); };
 // Sortea un elemento que todavía no salió.
-function draw(type) {
-  const size = TYPES[type].list.length;
-  let seen = used[type] || [];
+function draw(type, kids) {
+  const size = TYPES[type][kids ? "kids" : "list"].length;
+  const key = kids ? type + "_chicos" : type;
+  let seen = used[key] || [];
   if (seen.length >= size) seen = [];
   const free = [...Array(size).keys()].filter(i => !seen.includes(i));
   const i = free[random(free.length)];
-  used[type] = [...seen, i]; save("oro.used", used);
+  used[key] = [...seen, i]; save("oro.used", used);
   return i;
 }
 async function awake() { try { wakeLock = await navigator.wakeLock?.request("screen"); } catch {} }
@@ -75,7 +77,7 @@ function secret(label, ...content) {
 }
 const score = () => el("div", { class: "card scores" }, game.teams.map((t, i) =>
   el("div", { class: "row" + (i === game.turn ? " now" : "") },
-    el("span", { class: "grow" }, t.name),
+    el("span", { class: "grow" }, (t.kids ? "👦 " : "") + t.name),
     el("span", { "aria-label": `${t.discs} discos` }, "📀".repeat(t.discs) + "⚪".repeat(game.goal - t.discs)),
     el("span", { class: "notes", "aria-label": `${t.notes} notas` }, "♪".repeat(t.notes) + "·".repeat(NOTES_PER_DISC - t.notes)))));
 
@@ -98,9 +100,10 @@ function help() {
       el("li", {}, "Si lo cumplen, ganan una nota ♪. Con 3 notas, un disco de oro 📀."),
       el("li", {}, "Si fallan, otro equipo puede robar la nota."),
       el("li", {}, "Gana el primer equipo que junta todos los discos de la partida.")),
+    el("p", { class: "card" }, el("b", {}, "👦 Con chicos (9 a 12): "), "elijan este nivel en los equipos donde jueguen chicos. Salen desafíos más fáciles, la trivia tiene 3 opciones, hay 45 segundos para cantar y se puede cambiar hasta 3 veces."),
     el("div", { class: "card" },
       el("p", {}, el("b", {}, "🎓 Trivia: "), "alguien de otro equipo lee la pregunta."),
-      el("p", {}, el("b", {}, "🎤 Cantar: "), "en 30 segundos, canten un pedacito de una canción que tenga la palabra."),
+      el("p", {}, el("b", {}, "🎤 Cantar: "), "en 30 segundos (45 con chicos), canten un pedacito de una canción que tenga la palabra."),
       el("p", {}, el("b", {}, "🎵 Tararear: "), "uno tararea sin letra ni gestos y su equipo adivina. Vale el nombre de la canción."),
       el("p", {}, el("b", {}, "🔍 Pistas: "), "alguien de otro equipo lee hasta 3 pistas, de la más difícil a la más fácil.")),
     el("p", { class: "soft" }, "Ante la duda, deciden los equipos rivales."),
@@ -122,9 +125,11 @@ function setup() {
   const redo = () => { persist(); const y = window.scrollY; setup(); window.scrollTo(0, y); };
   const goals = { 1: "Corta (1 disco)", 2: "Media (2 discos)", 3: "Larga (3 discos)" };
   screen(el("h2", {}, "Equipos"),
-    cfg.teams.map((name, i) => el("div", { class: "row" },
+    cfg.teams.map((name, i) => el("div", { class: "card team" }, el("div", { class: "row" },
       el("input", { class: "grow", value: name, maxlength: 18, "aria-label": `Nombre del equipo ${i + 1}`, oninput: e => { cfg.teams[i] = e.target.value; persist(); } }),
-      cfg.teams.length > 2 && btn("✕", () => { cfg.teams.splice(i, 1); redo(); }, "small", { "aria-label": "Quitar equipo" }))),
+      cfg.teams.length > 2 && btn("✕", () => { cfg.teams.splice(i, 1); cfg.kids.splice(i, 1); redo(); }, "small", { "aria-label": "Quitar equipo" })),
+      el("div", { class: "grid" }, [[false, "🧑 Adultos"], [true, "👦 Con chicos"]].map(([kids, label]) =>
+        btn(label, () => { cfg.kids[i] = kids; redo(); }, "chip", { "aria-pressed": String(!!cfg.kids[i] === kids) }))))),
     cfg.teams.length < 6 && btn("+ Agregar equipo", () => { cfg.teams.push(`Equipo ${cfg.teams.length + 1}`); redo(); }),
     el("h2", {}, "Desafíos"),
     el("div", { class: "grid" }, Object.entries(TYPES).map(([id, t]) => btn(`${t.emoji} ${t.name}`, () => {
@@ -135,7 +140,7 @@ function setup() {
     btn("Volver", home, "link"));
 }
 function start() {
-  const teams = cfg.teams.map((n, i) => ({ name: n.trim() || `Equipo ${i + 1}`, notes: 0, discs: 0 }));
+  const teams = cfg.teams.map((n, i) => ({ name: n.trim() || `Equipo ${i + 1}`, kids: !!cfg.kids[i], notes: 0, discs: 0 }));
   game = { teams, goal: cfg.goal, types: [...cfg.types], turn: random(teams.length), cur: null, over: false, winner: null, undo: null };
   persist(); play();
 }
@@ -153,24 +158,32 @@ function play() {
 }
 function spin() {
   const type = game.types[random(game.types.length)];
-  game.cur = { type, i: draw(type), changed: false, clues: 1, stealing: false };
+  game.cur = { type, i: draw(type, game.teams[game.turn].kids), changes: 0, order: random(3), clues: 1, stealing: false };
   persist(); challenge();
 }
-function change() { game.cur.i = draw(game.cur.type); game.cur.changed = true; game.cur.clues = 1; persist(); challenge(); }
+function change() {
+  const c = game.cur;
+  c.i = draw(c.type, game.teams[game.turn].kids); c.changes = (c.changes || 0) + 1; c.order = random(3); c.clues = 1;
+  persist(); challenge();
+}
 
 function challenge() {
-  const { type, i } = game.cur, t = TYPES[type], item = t.list[i];
-  const team = game.teams[game.turn], reader = game.teams[(game.turn + 1) % game.teams.length];
+  const { type, i } = game.cur, t = TYPES[type];
+  const team = game.teams[game.turn], item = t[team.kids ? "kids" : "list"][i];
+  const left = MAX_CHANGES[team.kids ? "kids" : "adults"] - (game.cur.changes || 0);
+  const options = team.kids && type === "trivia" && [0, 1, 2].map(k => item[1 + (k + game.cur.order) % 3]);
+  const reader = game.teams[(game.turn + 1) % game.teams.length];
   const pass = who => el("p", { class: "soft" }, who);
   let body;
   if (type === "trivia") body = [
     pass(`Lee alguien de ${reader.name}`),
     el("p", { class: "card question" }, item[0]),
+    options && el("ol", { class: "card", type: "A" }, options.map(o => el("li", {}, o))),
     secret("Ver respuesta", el("p", { class: "answer" }, item[1]))];
   if (type === "cantar") body = [
     pass("Canten un pedacito de una canción que diga…"),
     el("p", { class: "word" }, item),
-    timer(30)];
+    timer(team.kids ? 45 : 30)];
   if (type === "tarareo") body = [
     pass(`Pasale el celu a quien tararea de ${team.name}. Que los demás no miren.`),
     secret("Ver mi canción", el("p", { class: "answer" }, item[0]), el("p", { class: "soft" }, item[1])),
@@ -185,7 +198,7 @@ function challenge() {
       secret("Ver respuesta", el("p", { class: "answer" }, item[0]))];
   }
   screen(el("p", { class: "soft" }, team.name), el("h2", {}, `${t.emoji} ${t.name}`), body,
-    !game.cur.changed && btn(type === "tarareo" ? "No la conozco, cambiar" : "Cambiar (1 vez)", change, "link"),
+    left > 0 && btn(`${type === "tarareo" ? "No la conozco, cambiar" : "Cambiar"} (${left === 1 ? "queda 1" : "quedan " + left})`, change, "link"),
     el("div", { class: "spacer" }),
     el("div", { class: "grid" },
       guard(btn("✘ No salió", () => { game.cur.stealing = true; persist(); steal(); }, "danger")),
