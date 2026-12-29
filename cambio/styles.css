@@ -12,5 +12,7 @@ button { width: 100%; border: 1px solid #2f4a40; border-radius: 10px; background
 button[aria-pressed="true"] { background: #5fd3a2; border-color: #5fd3a2; color: #0f1b17; font-weight: 600; }
 .botones { display: flex; gap: 8px; }
 section { margin-top: 22px; border-top: 1px solid #2f4a40; padding-top: 16px; }
+#actualizar { border-color: #5fd3a2; }
+button:disabled { opacity: .6; }
 p { font-size: .85rem; color: #a9c4b8; }
 a { color: #5fd3a2; }
